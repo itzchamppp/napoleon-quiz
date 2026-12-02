@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Napoleon-Quiz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#F4F5FA;--ink:#12172B;--muted:#5B6278;--card:#FFFFFF;--line:#E1E4EF;--accent:#1F3A8A;--onaccent:#FFFFFF;--gold:#D9A441;--good:#168A5B;--bad:#D0413A;--shadow:0 10px 30px rgba(18,23,43,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0D111F;--ink:#EEF0F8;--muted:#9AA2BD;--card:#171C30;--line:#2A3150;--accent:#8FA8FF;--onaccent:#0D111F;--gold:#E7BA5A;--good:#4CC38A;--bad:#FF7A70;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0D111F;--ink:#EEF0F8;--muted:#9AA2BD;--card:#171C30;--line:#2A3150;--accent:#8FA8FF;--onaccent:#0D111F;--gold:#E7BA5A;--good:#4CC38A;--bad:#FF7A70;--shadow:0 10px 30px rgba(0,0,0,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:620px;margin:0 auto;padding:24px 18px 56px}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,11vw,60px)}
+h2{font-size:clamp(22px,5.5vw,28px)}
+p{margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow);animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.primary{background:var(--accent);color:var(--onaccent);border:0;border-radius:14px;padding:14px 26px;font-weight:700;width:100%;transition:transform .1s}
+.primary:active{transform:scale(.98)}
+.hero{background:linear-gradient(145deg,#14245C,#1F3A8A 60%,#2B4BA8);color:#fff;border-radius:28px;padding:36px 28px;box-shadow:var(--shadow);animation:in .3s ease-out}
+.hero p{color:#D6DDF5;margin:14px 0 26px;max-width:36ch}
+.hero .primary{background:var(--gold);color:#1A1A1A;width:auto;padding:14px 32px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px;transition:border-color .15s,background .15s}
+.opt::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;line-height:1}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.opt.right::before{content:"¹3";background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.opt.wrong::before{content:"¹5";background:var(--bad);border-color:var(--bad);color:#fff}
+.bar{height:10px;border-radius:5px;background:var(--line);margin:10px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--gold);transition:width .35s}
+.meta{font-size:14px;color:var(--muted);font-weight:600;margin:0}
+.fb{margin:16px 0 20px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--ink);font-size:15.5px}
+.fb b{display:block;margin-bottom:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.chips span{background:rgba(255,255,255,.14);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:600}
+.score{font-size:72px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.card,.hero{animation:none}.bar i{transition:none}}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 14px}
+input{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.err{color:var(--bad);min-height:1.4em;font-size:15px;margin:0 0 10px}
+.ghost{background:transparent;border:1.5px solid var(--line);border-radius:14px;padding:12px 22px;font-weight:600;width:100%;margin-top:10px}
+.primary:disabled{opacity:.5;cursor:default}
+.code{font-size:56px;font-weight:800;letter-spacing:.14em;color:var(--accent);margin:2px 0 14px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}
+.chips2 span{border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+.chips2 span.rd{border-color:var(--good)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tmr{font-size:30px;font-weight:800;color:var(--accent);min-width:2ch;text-align:right}
+.tmr.low{color:var(--bad)}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.lb{margin-top:18px}
+.lb div{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:12px}
+.lb div:nth-child(odd){background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.lb .me{outline:2px solid var(--gold)}
+.lb b{min-width:2ch}
+.lb span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb em{font-style:normal;color:var(--good);font-weight:700}
+.lb strong{font-variant-numeric:tabular-nums}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:10px;min-height:260px;margin:20px 0}
+.pc{flex:1;max-width:150px;text-align:center;opacity:0;transform:translateY(40px)}
+.pc.on{animation:pop .8s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.pn{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ps{font-size:14px;color:var(--muted);margin-bottom:6px}
+.pb{border-radius:12px 12px 0 0;display:grid;place-items:center;font-size:36px;font-weight:800;color:#1A1A1A}
+.b0{height:140px;background:var(--gold)}.b1{height:100px;background:#B8C0D4}.b2{height:70px;background:#C98A5A}
+.crown{font-size:40px;animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.pc.w.on .pb{box-shadow:0 0 40px var(--gold)}
+#cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+#cf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#mute{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:60;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:18px}
+.menu{display:grid;gap:10px;max-width:320px}
+.hero .menu .primary{width:100%}
+.hero .menu .alt{background:rgba(255,255,255,.16);color:#fff}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){.pc.on,.crown{animation:none;opacity:1;transform:none}#cf{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div id="app"></div>
+</main>
+<script>
+var Q=[
+["Wann und wo wurde Napoleon geboren?","15. August 1769 auf Korsika","15. August 1769 in Paris","5. Mai 1769 in Marseille","1. Januar 1771 in Nizza","Napoleon wurde in Ajaccio auf Korsika geboren. Die Insel gehörte erst seit 1768 zu Frankreich, er war also ein Außenseiter."],
+["Wie begann Napoleons Karriere?","Als Artillerieoffizier","Als einfacher Infanterist","Als Marineoffizier","Als Kavallerieoffizier in Preußen","Nach der Militärschule wurde er Artillerieoffizier. Die Revolution öffnete ihm Aufstiegschancen, 1793 wurde er bei Toulon zum General befördert."],
+["Was geschah beim Staatsstreich des 18. Brumaire?","Napoleon stürzte das Direktorium","Der König wurde hingerichtet","Die Bastille wurde gestürmt","Napoleon wurde zum Kaiser gekrönt","Der Staatsstreich war im November 1799. Napoleon wurde Erster Konsul und beendete damit faktisch die Revolution."],
+["Wie wurde Napoleon zum Kaiser?","1802 Konsul auf Lebenszeit, 1804 Selbstkrönung","1799 vom Papst gekrönt","Er erbte den Thron von Ludwig XVI.","1815 vom Volk gewählt","Am 2. Dezember 1804 setzte er sich in Notre-Dame selbst die Krone auf. Der Papst war nur zu Gast."],
+["Was regelt der Code civil von 1804?","Einheitliches bürgerliches Recht","Militärische Befehle","Den Handel mit England","Die Abschaffung der Monarchie","Er sicherte Rechtsgleichheit und Eigentum und wurde in vielen Ländern übernommen. Er wirkt bis heute nach."],
+["Wie organisierte Napoleon die Verwaltung?","Zentralistisch, mit Präfekten aus Paris","Mit selbstverwalteten Regionen","Durch die Kirche","Er schaffte die Behörden ab","Von Paris ernannte Präfekten leiteten die Departements. Der Staat wurde stark zentralisiert und streng kontrolliert."],
+["Was geschah 1806 in Deutschland?","Gründung des Rheinbunds, Ende des Heiligen Römischen Reiches","Napoleon verlor Leipzig","Preußen eroberte Paris","Deutschland wurde ein Kaiserreich","Deutsche Fürsten verbündeten sich mit Napoleon. Kaiser Franz II. legte die Krone nieder, das alte Reich endete."],
+["Wie endete der Russlandfeldzug 1812?","Mit einem katastrophalen Rückzug","Mit einem Sieg über den Zaren","Mit einem Bündnis mit Russland","Mit einem Friedensvertrag in Moskau","Die Armee erreichte das brennende Moskau, der Zar gab nicht auf. Im Winter starb der Großteil der Soldaten."],
+["Was war die Völkerschlacht bei Leipzig 1813?","Eine Niederlage Napoleons gegen die Verbündeten","Sein größter Sieg in Deutschland","Ein Friedensschluss","Seine Krönung in Sachsen","Russland, Preußen, Österreich und Schweden besiegten Napoleon. Er verlor die Kontrolle über große Teile Europas."],
+["Wohin wurde Napoleon 1814 verbannt?","Auf die Insel Elba","Nach St. Helena","Nach Korsika","Nach Sibirien","1814 dankte er ab. Von Elba kehrte er 1815 zurück und regierte noch einmal die „Hundert Tage“."],
+["Wo wurde Napoleon 1815 endgültig besiegt?","Bei Waterloo","Bei Austerlitz","Bei Borodino","Bei Toulon","Bei Waterloo siegten die Briten unter Wellington und die Preußen unter Blücher am 18. Juni 1815."],
+["Wo starb Napoleon und wann?","Auf St. Helena, 1821","Auf Elba, 1815","In Paris, 1830","Auf Korsika, 1818","Die Briten verbannten ihn auf die abgelegene Insel im Südatlantik. Dort starb er am 5. Mai 1821."]
+];
+var app=document.getElementById("app"),order,i,score,locked;
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstElementChild}
+function start(){
+  app.innerHTML='<div class="hero"><h1>Napoleon-Quiz</h1><p>Wie gut kennst du Aufstieg, Herrschaft und Sturz von Napoleon Bonaparte?</p><div class="chips"><span>'+Q.length+' Fragen</span><span>Solo oder mit bis zu 30 Spielern</span></div><div class="menu"><button class="primary" id="go">Alleine spielen</button><button class="primary alt" id="mk">Lobby erstellen</button><button class="primary alt" id="jn">Lobby beitreten</button></div></div>';
+  document.getElementById("go").onclick=function(){order=shuffle(Q);i=0;score=0;ask()};
+}
+function ask(){
+  var q=order[i];locked=false;
+  var opts=shuffle([q[1],q[2],q[3],q[4]]);
+  app.innerHTML='<p class="meta">Frage '+(i+1)+' von '+order.length+'</p><div class="bar"><i style="width:'+(i/order.length*100)+'%"></i></div><div class="card"><h2 id="qt"></h2><div style="margin-top:20px" id="ops"></div><div id="fb"></div></div>';
+  document.getElementById("qt").textContent=q[0];
+  var box=document.getElementById("ops");
+  opts.forEach(function(t){
+    var b=document.createElement("button");b.className="opt";b.textContent=t;
+    b.onclick=function(){pick(b,t,q)};box.appendChild(b);
+  });
+}
+function pick(btn,t,q){
+  if(locked)return;locked=true;
+  var ok=t===q[1];if(ok)score++;
+  var bs=document.querySelectorAll(".opt");
+  for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===q[1])bs[k].classList.add("right")}
+  if(!ok)btn.classList.add("wrong");
+  var fb=document.getElementById("fb");
+  fb.innerHTML='<div class="fb"><b></b><span></span></div><button class="primary" id="nx"></button>';
+  fb.querySelector("b").textContent=ok?"Richtig.":"Leider falsch.";
+  fb.querySelector("span").textContent=q[5];
+  var nx=document.getElementById("nx");
+  nx.textContent=i+1<order.length?"Nächste Frage":"Ergebnis ansehen";
+  nx.onclick=function(){i++;i<order.length?ask():finish()};nx.focus();
+}
+function finish(){
+  var n=order.length,m=score===n?"Perfekt, du bist ein Napoleon-Experte.":score>=n*0.7?"Sehr gut, du kennst dich aus.":score>=n*0.4?"Solide Grundlage, ein paar Karten noch einmal lesen.":"Noch etwas Übung, dann klappt es.";
+  app.innerHTML='<div class="card"><p class="meta">Dein Ergebnis</p><div class="score">'+score+' von '+n+'</div><p style="margin:12px 0 22px">'+m+'</p><button class="primary" id="again">Noch einmal spielen</button></div>';
+  document.getElementById("again").onclick=start;
+}
+start();
+</script>
+<script>
+(function(){
+var DUR=20,N=Q.length,S=null,es=null,sess=null,st={},T=[],iv=0;
+var $=function(i){return document.getElementById(i)};
+function tm(f,ms){var t=setTimeout(f,ms);T.push(t);return t}
+/* Ton */
+var AC=null,muted=false,mus=null,mi=0,SC=[262,294,330,392,440,523,587,659];
+function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC}
+function tone(f,d,t,ty,v){if(muted)return;var a=ac();if(!a)return;var o=a.createOscillator(),g=a.createGain(),s=a.currentTime+(t||0);o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(v||0.12,s+0.02);g.gain.exponentialRampToValueAtTime(0.0001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+0.05)}
+function music(on){clearInterval(mus);mus=null;if(!on)return;var P=[0,2,4,2,5,4,2,1,0,2,4,7,6,4,2,4];mus=setInterval(function(){var n=P[mi%16];tone(SC[n],0.5,0,"triangle",0.05);if(mi%4===0)tone(SC[n]/2,0.9,0,"sine",0.06);mi++},300)}
+var fx={join:function(){tone(660,.12);tone(880,.15,.1)},go:function(){[262,330,392,523].forEach(function(f,i){tone(f,.25,i*.1,"square",.07)})},tap:function(){tone(500,.08,0,"square",.05)},ok:function(){tone(660,.12);tone(990,.25,.1)},bad:function(){tone(180,.3,0,"sawtooth",.07)},pod:function(){tone(440,.2,0,"triangle",.1);tone(554,.3,.15,"triangle",.1)},win:function(){[392,523,659,784,1047].forEach(function(f,i){tone(f,.4,i*.12,"triangle",.1)});tone(523,1.2,.7,"sine",.08);tone(659,1.2,.7,"sine",.08)}};
+var mb=document.createElement("button");mb.id="mute";mb.textContent="🔊";mb.setAttribute("aria-label","Ton an oder aus");
+mb.onclick=function(){muted=!muted;mb.textContent=muted?"🔇":"🔊";if(muted)music(false);else if(S&&st.ph==="lobby")music(true)};document.body.appendChild(mb);
+
+function api(p,b){return fetch(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(j.error||"Verbindung fehlgeschlagen.");return j})})}
+function act(t,a){if(sess)api("/api/act",{code:sess.code,id:sess.id,type:t,a:a}).catch(function(){})}
+function nm(p){return String(p.n).slice(0,16)}
+function mine(){return S.players.find(function(p){return p.id===S.me})}
+function ranked(){return S.players.slice().sort(function(a,b){return b.sc-a.sc})}
+function lbEl(gain){var w=document.createElement("div");w.className="lb";
+ ranked().forEach(function(p,i){var d=document.createElement("div");if(p.id===S.me)d.className="me";
+  var a=document.createElement("b"),b=document.createElement("span"),c=document.createElement("em"),e=document.createElement("strong");
+  a.textContent=i+1;b.textContent=nm(p);c.textContent=gain&&p.gn>0?"+"+p.gn:"";e.textContent=p.sc;
+  d.appendChild(a);d.appendChild(b);d.appendChild(c);d.appendChild(e);w.appendChild(d)});return w}
+function form(host){
+ app.innerHTML='<div class="card"><h2>'+(host?"Lobby erstellen":"Lobby beitreten")+'</h2><p class="meta" style="margin:8px 0 20px">'+(host?"Du bekommst einen Code, den die anderen eingeben.":"Frag den Host nach dem 5-stelligen Code.")+'</p><label>Dein Name<input id="nm" maxlength="16" autocomplete="nickname"></label>'+(host?"":'<label>Lobby-Code<input id="cd" maxlength="5" autocapitalize="characters" autocomplete="off"></label>')+'<p class="err" id="er" role="alert"></p><button class="primary" id="ok">'+(host?"Lobby erstellen":"Beitreten")+'</button><button class="ghost" id="bk">Zurück</button></div>';
+ $("bk").onclick=start;$("nm").focus();
+ $("ok").onclick=function(){
+  var n=$("nm").value.trim(),c=host?"":$("cd").value.trim().toUpperCase(),er=$("er"),b=$("ok"),lbl=host?"Lobby erstellen":"Beitreten";
+  if(!n){er.textContent="Bitte gib einen Namen ein.";return}
+  if(!host&&!/^[A-Z0-9]{5}$/.test(c)){er.textContent="Der Code hat 5 Zeichen.";return}
+  er.textContent="";b.disabled=true;b.textContent="Verbinde …";ac();
+  api(host?"/api/create":"/api/join",{name:n,code:c}).then(function(j){sess={code:j.code,id:j.id};connect()}).catch(function(e){er.textContent=e.message;b.disabled=false;b.textContent=lbl})
+ };
+}
+function connect(){st={};es=new EventSource("/api/stream?code="+sess.code+"&id="+sess.id);
+ es.onmessage=function(e){try{S=JSON.parse(e.data)}catch(x){return}onState()};
+ es.onerror=function(){if(es.readyState===2)lost()};
+ iv=setInterval(tick,100);fx.join()}
+function leave(){act("leave");if(es)es.close();es=null;sess=null;S=null;T.forEach(clearTimeout);T=[];clearInterval(iv);music(false);st={};var c=$("cf");if(c)c.remove();start()}
+function lost(){if(!es)return;es.close();app.innerHTML='<div class="card"><h2>Verbindung verloren</h2><p style="margin:12px 0 18px">Die Lobby existiert nicht mehr oder die Verbindung ist abgebrochen.</p><button class="primary" id="lv">Zur Startseite</button></div>';$("lv").onclick=leave}
+function onState(){
+ if(st.n!==undefined&&S.players.length>st.n&&S.ph==="lobby")fx.join();st.n=S.players.length;
+ var key=S.ph+":"+S.k;
+ if(key!==st.key){var pv=st.ph;st.key=key;st.ph=S.ph;phase(pv)}else update()}
+function phase(pv){music(S.ph==="lobby");
+ if(S.ph==="lobby")lobbyView();
+ else if(S.ph==="q"){st.qEnd=performance.now()+S.left;st.ans=mine().a||0;st.to=0;if(S.k===0)fx.go();qView()}
+ else if(S.ph==="rv")rvView();else if(S.ph==="end")endView()}
+function update(){if(S.ph==="lobby")lobbyView();else if(S.ph==="q"&&$("ac")){var n=S.players.filter(function(p){return p.ans}).length;$("ac").textContent=(st.ans?"Antwort gesendet. ":"")+"Beantwortet: "+n+" von "+S.players.length}}
+function lobbyView(){var pl=S.players,me=mine(),host=S.host===S.me,rd=pl.filter(function(p){return p.r}).length;
+ app.innerHTML='<div class="card"><p class="meta">Lobby-Code</p><div class="code" id="cd"></div><p class="meta">Spieler: '+pl.length+' von 30</p><div class="chips2" id="pl"></div><div id="act"></div></div>';
+ $("cd").textContent=S.code;
+ pl.forEach(function(p){var s=document.createElement("span");s.textContent=nm(p)+(p.id===S.host?" (Host)":"")+(p.r?" ✓":"");if(p.r)s.className="rd";$("pl").appendChild(s)});
+ var a=$("act"),b=document.createElement("button");b.className="ghost";b.style.marginTop="0";b.textContent=me.r?"Nicht bereit":"Ich bin bereit";
+ b.onclick=function(){fx.tap();act("ready")};a.appendChild(b);
+ if(host){var s=document.createElement("button");s.className="primary";s.style.marginTop="10px";s.disabled=rd<pl.length;s.textContent=rd<pl.length?"Warten auf Spieler ("+rd+" von "+pl.length+" bereit)":"Quiz starten";s.onclick=function(){act("start")};a.appendChild(s)}
+ else{var m=document.createElement("p");m.className="meta";m.style.marginTop="14px";m.textContent="Warte, bis der Host das Quiz startet …";a.appendChild(m)}
+ var l=document.createElement("button");l.className="ghost";l.textContent="Lobby verlassen";l.onclick=leave;a.appendChild(l)}
+function qView(){var q=Q[S.q];
+ app.innerHTML='<div class="row"><p class="meta">Frage '+(S.k+1)+' von '+N+'</p><div class="tmr" id="tm">'+DUR+'</div></div><div class="bar"><i id="tb" style="width:100%"></i></div><div class="card"><h2 id="qt"></h2><div style="margin-top:20px" id="ops"></div><p class="meta" id="ac"></p></div>';
+ $("qt").textContent=q[0];
+ S.o.forEach(function(a){var b=document.createElement("button");b.className="opt"+(st.ans===a?" sel":"");b.disabled=!!st.ans;b.textContent=q[a];b.onclick=function(){answer(a,b)};$("ops").appendChild(b)});update()}
+function lock(){var b=document.querySelectorAll("#ops .opt");for(var i=0;i<b.length;i++)b[i].disabled=true}
+function answer(a,b){if(st.ans||st.to)return;st.ans=a;act("answer",a);lock();b.classList.add("sel");fx.tap();update()}
+function tick(){if(!S||st.ph!=="q")return;var t=$("tm");if(!t)return;var rem=Math.max(0,(st.qEnd-performance.now())/1000);
+ t.textContent=Math.ceil(rem);t.className="tmr"+(rem<=5?" low":"");$("tb").style.width=(rem/DUR*100)+"%";
+ if(rem<=0&&!st.ans&&!st.to){st.to=1;lock();$("ac").textContent="Zeit abgelaufen. Das gibt keine Punkte."}}
+function rvView(){var q=Q[S.q],me=mine(),g=me.gn,msg;
+ if(g>0){msg="Richtig! +"+g+" Punkte";fx.ok()}else{msg=me.a?(me.a===1?"Richtig, aber zu spät.":"Leider falsch."):"Zeit abgelaufen.";fx.bad()}
+ app.innerHTML='<p class="meta">Frage '+(S.k+1)+' von '+N+'</p><div class="bar"><i style="width:'+((S.k+1)/N*100)+'%"></i></div><div class="card"><h2 id="qt"></h2><div style="margin-top:20px" id="ops"></div><div class="fb"><b id="rm"></b><span id="ex"></span></div><p class="meta">Rangliste</p><div id="lbx"></div></div>';
+ $("qt").textContent=q[0];$("rm").textContent=msg;$("ex").textContent=q[5];
+ S.o.forEach(function(a){var b=document.createElement("button");b.className="opt"+(a===1?" right":a===me.a?" wrong":"");b.disabled=true;b.textContent=q[a];$("ops").appendChild(b)});
+ $("lbx").appendChild(lbEl(true))}
+function confetti(){var c=document.createElement("div");c.id="cf";var cl=["#D9A441","#1F3A8A","#E7BA5A","#D0413A","#168A5B","#ffffff"];
+ for(var i=0;i<70;i++){var e=document.createElement("i");e.style.cssText="left:"+Math.random()*100+"%;background:"+cl[i%6]+";animation-delay:"+Math.random()*1.2+"s;animation-duration:"+(2.5+Math.random()*2)+"s";c.appendChild(e)}
+ document.body.appendChild(c);tm(function(){c.remove()},7000)}
+
+function endView(){var r=ranked();
+ app.innerHTML='<div class="card"><h2>Siegerehrung</h2><p class="meta" id="cap" style="margin-top:6px">Gleich geht es los …</p><div class="pod" id="pod"></div><div id="rest" class="hide"></div></div>';
+ [1,0,2].forEach(function(i){var p=r[i];if(!p)return;var c=document.createElement("div");c.className="pc"+(i===0?" w":"");c.id="pc"+i;
+  c.innerHTML=(i===0?'<div class="crown">👑</div>':"")+'<div class="pn"></div><div class="ps"></div><div class="pb b'+i+'">'+(i+1)+'</div>';
+  c.querySelector(".pn").textContent=nm(p);c.querySelector(".ps").textContent=p.sc+" Punkte";$("pod").appendChild(c)});
+ var seq=[2,1,0].filter(function(i){return r[i]});
+ seq.forEach(function(i,j){var t=1800+j*3500;
+  if(i===0)tm(function(){if($("cap"))$("cap").textContent="Und der Sieger ist …"},t-1600);
+  tm(function(){if(!$("cap"))return;$("cap").textContent="Platz "+(i+1)+": "+nm(r[i]);$("pc"+i).classList.add("on");if(i===0){fx.win();confetti()}else fx.pod()},t)});
+ tm(function(){var w=$("rest");if(!w)return;w.className="";
+  var l=lbEl(false);for(var j=0;j<3&&l.firstChild;j++)l.removeChild(l.firstChild);if(l.firstChild)w.appendChild(l);
+  if(S.host===S.me){var n=document.createElement("button");n.className="primary";n.style.marginTop="16px";n.textContent="Neue Runde";n.onclick=function(){act("new")};w.appendChild(n)}
+  else{var m=document.createElement("p");m.className="meta";m.style.marginTop="14px";m.textContent="Der Host kann eine neue Runde starten.";w.appendChild(m)}
+  var v=document.createElement("button");v.className="ghost";v.textContent="Lobby verlassen";v.onclick=leave;w.appendChild(v)},1800+seq.length*3500+800)}
+var _s=start;
+start=function(){_s();var a=$("mk"),b=$("jn");if(a)a.onclick=function(){form(true)};if(b)b.onclick=function(){form(false)}};
+start();
+})();
+</script>
+</body>
+</html>
